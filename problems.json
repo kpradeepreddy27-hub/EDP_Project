@@ -1,0 +1,97 @@
+const problems = [
+
+{
+id:1,
+title:"Two Sum",
+topic:"Arrays",
+difficulty:"Easy",
+xp:10,
+description:"Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.",
+input:"nums=[2,7,11,15], target=9",
+output:"[0,1]",
+template:{
+java:`class Solution {
+
+    public int[] twoSum(int[] nums, int target) {
+
+    }
+
+}`,
+python:`class Solution:
+
+    def twoSum(self, nums, target):
+
+        pass`,
+javascript:`var twoSum = function(nums,target){
+
+};`
+}
+},
+
+{
+id:2,
+title:"Maximum Element",
+topic:"Arrays",
+difficulty:"Easy",
+xp:10,
+description:"Find the maximum element in the array.",
+input:"[5,3,9,1]",
+output:"9"
+},
+
+{
+id:3,
+title:"Reverse String",
+topic:"Strings",
+difficulty:"Easy",
+xp:10,
+description:"Reverse the given string.",
+input:"hello",
+output:"olleh"
+},
+
+{
+id:4,
+title:"Palindrome String",
+topic:"Strings",
+difficulty:"Easy",
+xp:10,
+description:"Check whether a string is palindrome.",
+input:"madam",
+output:"true"
+},
+
+{
+id:5,
+title:"Valid Parentheses",
+topic:"Stack",
+difficulty:"Medium",
+xp:20,
+description:"Check if brackets are balanced.",
+input:"()[]{}",
+output:"true"
+},
+
+{
+id:6,
+title:"Reverse Linked List",
+topic:"Linked List",
+difficulty:"Medium",
+xp:20,
+description:"Reverse a linked list.",
+input:"1->2->3->4",
+output:"4->3->2->1"
+},
+
+{
+id:7,
+title:"Binary Tree Level Order Traversal",
+topic:"Trees",
+difficulty:"Medium",
+xp:20,
+description:"Return level order traversal.",
+input:"[3,9,20,null,null,15,7]",
+output:"[[3],[9,20],[15,7]]"
+}
+
+];

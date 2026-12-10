@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate of Completion</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Georgia',serif;
+}
+
+body{
+background:#f4f6f9;
+padding:30px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+}
+
+.certificate{
+background:white;
+padding:50px;
+border:12px solid #4a90e2;
+border-radius:20px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.logo{
+font-size:50px;
+margin-bottom:10px;
+}
+
+.title{
+font-size:40px;
+color:#4a90e2;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.subtitle{
+font-size:22px;
+margin-bottom:30px;
+}
+
+.name{
+font-size:36px;
+font-weight:bold;
+color:#222;
+margin:20px 0;
+border-bottom:2px solid #4a90e2;
+display:inline-block;
+padding:10px 40px;
+}
+
+.description{
+font-size:20px;
+line-height:1.8;
+margin:25px 0;
+}
+
+.info{
+display:flex;
+justify-content:space-around;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.info-box{
+text-align:center;
+}
+
+.info-box h3{
+color:#4a90e2;
+margin-bottom:10px;
+}
+
+.signature{
+margin-top:60px;
+display:flex;
+justify-content:space-between;
+}
+
+.sign{
+text-align:center;
+width:250px;
+}
+
+.line{
+border-top:2px solid #333;
+margin-bottom:10px;
+}
+
+.actions{
+text-align:center;
+margin-top:30px;
+}
+
+.btn{
+padding:12px 20px;
+background:#4a90e2;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+margin:5px;
+}
+
+@media print{
+.actions{
+display:none;
+}
+body{
+background:white;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="certificate">
+
+<div class="logo">🏆</div>
+
+<div class="title">
+Certificate of Completion
+</div>
+
+<div class="subtitle">
+This Certificate is Proudly Presented To
+</div>
+
+<div class="name" id="studentName">
+Student Name
+</div>
+
+<div class="description">
+
+For successfully completing the
+
+<b>Learning Path Dashboard Training Program</b>
+
+and demonstrating dedication in learning,
+coding practice, and skill development.
+
+</div>
+
+<div class="info">
+
+<div class="info-box">
+<h3>Completion Date</h3>
+<p id="completionDate"></p>
+</div>
+
+<div class="info-box">
+<h3>Current Level</h3>
+<p id="studentLevel"></p>
+</div>
+
+<div class="info-box">
+<h3>Problems Solved</h3>
+<p id="problemSolved"></p>
+</div>
+
+</div>
+
+<div class="signature">
+
+<div class="sign">
+<div class="line"></div>
+Instructor
+</div>
+
+<div class="sign">
+<div class="line"></div>
+Program Director
+</div>
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="btn" onclick="window.print()">
+🖨 Print / Save PDF
+</button>
+
+<button class="btn" onclick="location.href='dashboard.html'">
+⬅ Back Dashboard
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* User Name */
+
+let username =
+localStorage.getItem("currentUser") || "Learner";
+
+document.getElementById("studentName").innerText =
+username;
+
+/* Solved Problems */
+
+let solved =
+JSON.parse(localStorage.getItem("solved") || "[]").length;
+
+document.getElementById("problemSolved").innerText =
+solved;
+
+/* Level */
+
+let xp = solved * 10;
+
+let level =
+Math.max(1, Math.floor(xp / 100) + 1);
+
+document.getElementById("studentLevel").innerText =
+"Level " + level;
+
+/* Date */
+
+let today = new Date();
+
+document.getElementById("completionDate").innerText =
+today.toLocaleDateString();
+
+</script>
+
+</body>
+</html>
